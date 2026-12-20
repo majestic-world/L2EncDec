@@ -1,49 +1,66 @@
-# L2Enc
+<p align="center">
+  <img src="./assets/icon.ico" width="96" height="96" alt="">
+</p>
 
-Cifra e decifra arquivos do cliente de Lineage II. Basta arrastar os arquivos para o `L2Enc.exe`: o que estiver cifrado é decifrado e o que estiver aberto é cifrado, no próprio lugar.
+<h1 align="center">L2Enc</h1>
 
-## Formatos
+<p align="center">
+  <strong>Cifra e decifra arquivos do cliente de Lineage II.</strong><br>
+  Arraste um ou mais arquivos sobre o executável para convertê-los.
+</p>
 
-| Formato | Decifra | Cifra |
-|---|---|---|
-| `Lineage2Ver111` | ✔ | ✔ |
-| `Lineage2Ver120` | ✔ | |
-| `Lineage2Ver121` | ✔ | ✔ |
-| `Lineage2Ver211` / `212` | ✔ | |
-| `Lineage2Ver413` (RSA + zlib) | ✔ | ✔ |
-| Áudio OGG | ✔ | ✔ |
+<p align="center">
+  <img src="https://img.shields.io/badge/Plataforma-Windows-356FA3" alt="Plataforma: Windows">
+  <img src="https://img.shields.io/badge/Linguagem-Rust-555555" alt="Linguagem: Rust">
+</p>
 
-O L2Enc detecta sozinho se o arquivo já está cifrado. Para cifrar um arquivo aberto, ele escolhe o formato pela extensão:
-
-- **121**: texturas (`utx`, `ugx`, `bmp`)
-- **111**: pacotes (`u`, `uax`, `unr`, `uix`, `ukx`, `usx`, `usk`) e textos (`htm`, `int`, `interface.xdat`, `ttfontinfo.ini`, `localization.ini`)
-- **413**: tabelas `.dat`, `l2.ini` e `user.ini`
-- **OGG**: arquivos `.ogg`
+<p align="center">
+  <a href="#como-usar"><strong>Como usar</strong></a> ·
+  <a href="#formatos">Formatos</a> ·
+  <a href="#compilação">Compilação</a> ·
+  <a href="./LICENSE">Licença</a>
+</p>
 
 ## Como usar
 
-**Arrastar e soltar:** arraste um ou mais arquivos sobre o `L2Enc.exe`. A janela mostra o andamento de cada arquivo e espera um Enter no final.
+**Faça uma cópia antes de converter.** O L2Enc substitui cada arquivo processado pelo resultado.
 
-**Linha de comando:**
+**No Explorador de Arquivos:** arraste os arquivos sobre o L2Enc.exe. A janela exibe o progresso, mostra o resultado e espera que você pressione Enter para fechar.
 
+**No PowerShell:** na pasta do executável, passe os caminhos dos arquivos como argumentos:
+
+```powershell
+.\L2Enc.exe ".\arquivo.dat" ".\audio.ogg"
 ```
-L2Enc.exe <arquivo> [<arquivo> ...]
-```
 
-Cada arquivo ganha uma linha com a operação feita e o resultado. O código de saída é `0` quando todos dão certo e `1` quando algum falha.
+O programa informa o resultado de cada arquivo e retorna **0** se todos forem processados com sucesso ou **1** se algum falhar.
 
-> O arquivo original é substituído pelo resultado. Guarde uma cópia se precisar da versão anterior.
+### Formatos
+
+O L2Enc identifica a operação pelo conteúdo do arquivo e, quando necessário, usa o nome para escolher o formato de saída.
+
+| Formato | Decifra | Arquivos que pode cifrar nesse formato |
+|---|---|---|
+| Lineage2Ver111 | Sim | Pacotes .u, .uax, .unr, .uix, .ukx, .usx, .usk; textos .htm e .int; interface.xdat, ttfontinfo.ini e localization.ini |
+| Lineage2Ver120, Lineage2Ver211 e Lineage2Ver212 | Sim | Apenas decifra |
+| Lineage2Ver121 | Sim | Texturas .utx, .ugx e imagens .bmp |
+| Lineage2Ver413 | Sim | Tabelas .dat, l2.ini e user.ini |
+| OGG | Sim | Áudio .ogg |
 
 ## Compilação
 
-Requer Rust (edição 2024) e, no Windows, o Windows SDK (para o ícone e as informações de versão do executável).
+Requisitos no Windows: Rust com suporte à edição 2024, Make e Windows SDK (para incorporar o ícone e os dados de versão).
 
-```
+```sh
 make build
 ```
 
-O executável sai em `target/release/L2Enc.exe`. Para rodar os testes: `cargo test`.
+O executável é gerado em **target/release/L2Enc.exe**. Para rodar os testes:
+
+```sh
+cargo test
+```
 
 ## Licença
 
-[MIT](LICENSE) © 2026 Mk (Majestic World Studio)
+[MIT](./LICENSE) © 2026 Mk (Majestic World Studio)
